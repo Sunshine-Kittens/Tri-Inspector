@@ -97,12 +97,14 @@ namespace TriInspector.Editor.Samples
                 {
                     GUILayout.Label(_current.name, SampleWindowStyles.HeaderDisplayNameLabel);
 
+#if !TRI_INSPECTOR_DISABLE_DEFAULT_EDITOR
                     if (_currentEditor.GetType() != typeof(TriScriptableObjectEditor))
                     {
                         EditorGUILayout.HelpBox(
                             "Detected third party asset that overrides all inspectors. Tri-Inspector's attributes might not work\n" +
                             _currentEditor.GetType().FullName, MessageType.Error);
                     }
+#endif
 
                     GUILayout.Space(10);
                     GUILayout.Label("Preview", EditorStyles.boldLabel);
